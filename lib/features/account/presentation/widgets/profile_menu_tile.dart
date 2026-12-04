@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+import 'package:akhi_lifestyle/core/theme/app_colors.dart';
+
+class ProfileMenuTile extends StatelessWidget {
+  const ProfileMenuTile({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+        onTap: onTap,
+        dense: true,
+        leading: Icon(icon, color: AppColors.primary),
+        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+      );
+}
