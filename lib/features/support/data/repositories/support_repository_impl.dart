@@ -22,6 +22,11 @@ class SupportRepositoryImpl implements SupportRepository {
           .post('/me/support', body: {'text': text, 'images': images}, auth: true)));
 
   @override
+  Future<SupportMsg> edit(int id, String text, List<String> images) async =>
+      SupportMsgModel.fromJson(asMap(await _api.put('/me/support/$id',
+          body: {'text': text, 'images': images}, auth: true)));
+
+  @override
   Future<String> uploadPhoto(String filePath) async =>
       asStr(asMap(await _api.upload('/me/support/photo', filePath))['url']);
 

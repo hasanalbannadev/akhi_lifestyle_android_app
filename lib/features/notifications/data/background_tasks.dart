@@ -1,5 +1,5 @@
-import 'dart:io';
 import 'dart:ui';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:workmanager/workmanager.dart';
 import 'package:akhi_lifestyle/core/network/api_client.dart';
@@ -27,15 +27,18 @@ void callbackDispatcher() {
 }
 
 class BackgroundTasks {
+  /// Background polling exists on Android only (never on web/desktop/iOS).
+  static bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
   static Future<void> init() async {
-    if (!Platform.isAndroid) return;
+    if (!_supported) return;
     try {
       await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
     } catch (_) {}
   }
 
   static Future<void> schedule() async {
-    if (!Platform.isAndroid) return;
+    if (!_supported) return;
     try {
       await Workmanager().registerPeriodicTask(
         _taskName,
@@ -48,7 +51,7 @@ class BackgroundTasks {
   }
 
   static Future<void> cancel() async {
-    if (!Platform.isAndroid) return;
+    if (!_supported) return;
     try {
       await Workmanager().cancelByUniqueName(_taskName);
     } catch (_) {}

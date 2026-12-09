@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:akhi_lifestyle/core/widgets/app_image.dart';
 import 'package:akhi_lifestyle/features/catalog/domain/entities/product.dart';
+import 'package:akhi_lifestyle/features/product/presentation/widgets/share_button.dart';
 import 'package:akhi_lifestyle/features/wishlist/presentation/widgets/wishlist_heart.dart';
 
 /// Swipeable image gallery with back button, heart and "1/N" counter.
@@ -22,7 +23,7 @@ class _ProductGalleryState extends State<ProductGallery> {
   Widget build(BuildContext context) {
     final imgs = widget.images.isEmpty ? <String?>[null] : widget.images;
     return SizedBox(
-      height: 360,
+      height: 330,
       child: Stack(
         children: [
           PageView.builder(
@@ -44,7 +45,11 @@ class _ProductGalleryState extends State<ProductGallery> {
                       child: Icon(Icons.arrow_back_rounded, size: 18, color: Colors.black87),
                     ),
                   ),
-                  WishlistHeart(product: widget.product),
+                  Row(children: [
+                    ShareButton(product: widget.product),
+                    const SizedBox(width: 8),
+                    WishlistHeart(product: widget.product),
+                  ]),
                 ],
               ),
             ),
@@ -55,7 +60,7 @@ class _ProductGalleryState extends State<ProductGallery> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: Colors.black54,
+                color: const Color(0x99231F2B),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text('${_index + 1}/${imgs.length}',

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:akhi_lifestyle/core/network/api_exception.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
+import 'package:akhi_lifestyle/features/cart/presentation/widgets/apply_pill.dart';
 import 'package:akhi_lifestyle/core/utils/format.dart';
 import 'package:akhi_lifestyle/core/widgets/app_text_field.dart';
 import 'package:akhi_lifestyle/features/cart/presentation/providers/cart_provider.dart';
@@ -9,10 +11,12 @@ import 'package:akhi_lifestyle/features/cart/presentation/providers/coupon_provi
 
 /// Coupon input. Validates against the backend; keeps the code in [couponCodeProvider].
 class CouponBox extends ConsumerStatefulWidget {
-  const CouponBox({super.key, required this.subtotal, this.title = 'Use Coupon Code'});
+  const CouponBox(
+      {super.key, required this.subtotal, this.title = 'Use Coupon Code', this.compact = false});
 
   final double subtotal;
   final String title;
+  final bool compact; // cart style: one row, field opens on Apply
 
   @override
   ConsumerState<CouponBox> createState() => _CouponBoxState();
@@ -22,6 +26,7 @@ class _CouponBoxState extends ConsumerState<CouponBox> {
   final _ctrl = TextEditingController();
   String? _error;
   bool _busy = false;
+  bool _open = false;
 
   @override
   void dispose() {
@@ -49,17 +54,32 @@ class _CouponBoxState extends ConsumerState<CouponBox> {
   @override
   Widget build(BuildContext context) {
     final applied = ref.watch(couponCodeProvider);
+    if (widget.compact && !_open && applied == null) {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+        decoration: BoxDecoration(
+            color: AppColors.pinkBg, borderRadius: BorderRadius.circular(12)),
+        child: Row(children: [
+          Expanded(
+              child: Text(widget.title,
+                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13))),
+          ApplyPill(onTap: () => setState(() => _open = true)),
+        ]),
+      );
+    }
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: EdgeInsets.all(widget.compact ? 12 : 0),
       decoration: BoxDecoration(
-        color: AppColors.blush,
+        color: widget.compact ? AppColors.pinkBg : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(widget.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text(widget.title,
+              style: widget.compact
+                  ? const TextStyle(fontWeight: FontWeight.w600)
+                  : GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           if (applied != null)
             Chip(
@@ -71,17 +91,7 @@ class _CouponBoxState extends ConsumerState<CouponBox> {
             Row(children: [
               Expanded(child: AppTextField(controller: _ctrl, hint: 'Enter code')),
               const SizedBox(width: 8),
-              SizedBox(
-                height: 48,
-                child: ElevatedButton(
-                  onPressed: _busy ? null : _apply,
-                  child: _busy
-                      ? const SizedBox(
-                          width: 16, height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                      : const Text('Apply'),
-                ),
-              ),
+              ApplyPill(onTap: _apply, busy: _busy, height: 44),
             ]),
           if (_error != null)
             Padding(

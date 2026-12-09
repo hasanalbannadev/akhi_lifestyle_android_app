@@ -15,7 +15,7 @@ class SectionHeader extends StatelessWidget {
             Expanded(
               child: Text(title,
                   style: const TextStyle(
-                      fontSize: 17, fontWeight: FontWeight.w800)),
+                      fontSize: 16, fontWeight: FontWeight.w700)),
             ),
             if (onSeeAll != null)
               GestureDetector(
@@ -23,8 +23,8 @@ class SectionHeader extends StatelessWidget {
                 child: const Text('See All →',
                     style: TextStyle(
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 13)),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 12)),
               ),
           ],
         ),

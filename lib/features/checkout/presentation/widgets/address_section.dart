@@ -48,8 +48,11 @@ class AddressSection extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.line),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(12),
+        boxShadow: const [
+          BoxShadow(color: Color(0x14E62A78), blurRadius: 10, offset: Offset(0, 3)),
+        ],
       ),
       child: a == null
           ? Row(children: [
@@ -60,8 +63,6 @@ class AddressSection extends StatelessWidget {
               ),
             ])
           : Row(children: [
-              const Icon(Icons.location_on_outlined, color: AppColors.primary),
-              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,11 +70,13 @@ class AddressSection extends StatelessWidget {
                     Text(a.label ?? a.recipientName,
                         style: const TextStyle(fontWeight: FontWeight.w700)),
                     Text(a.oneLine, style: const TextStyle(color: AppColors.muted, fontSize: 13)),
-                    Text(a.phone, style: const TextStyle(color: AppColors.muted, fontSize: 13)),
                   ],
                 ),
               ),
-              TextButton(onPressed: () => _change(context), child: const Text('Change')),
+              TextButton(
+                  onPressed: () => _change(context),
+                  child: const Text('Change',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600))),
             ]),
     );
   }

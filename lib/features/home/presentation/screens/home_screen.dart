@@ -10,6 +10,8 @@ import 'package:akhi_lifestyle/features/home/presentation/widgets/home_app_bar.d
 import 'package:akhi_lifestyle/features/home/presentation/widgets/home_drawer.dart';
 import 'package:akhi_lifestyle/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:akhi_lifestyle/features/home/presentation/widgets/product_row.dart';
+import 'package:akhi_lifestyle/features/home/presentation/widgets/promo_banners.dart';
+import 'package:akhi_lifestyle/features/home/presentation/widgets/promo_popup_gate.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -19,6 +21,8 @@ class HomeScreen extends ConsumerWidget {
     ref.invalidate(categoriesProvider);
     ref.invalidate(bestSellersProvider);
     ref.invalidate(newArrivalsProvider);
+    ref.invalidate(bannersProvider('promo'));
+    ref.invalidate(offersProvider);
     try {
       await ref.read(newArrivalsProvider.future);
     } catch (_) {}
@@ -26,7 +30,8 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return PromoPopupGate(
+      child: Scaffold(
       appBar: const HomeAppBar(),
       drawer: const HomeDrawer(),
       body: RefreshIndicator(
@@ -48,9 +53,11 @@ class HomeScreen extends ConsumerWidget {
               onSeeAll: () =>
                   context.push(Routes.shopPath(title: 'New Arrivals')),
             ),
+            const PromoBanners(),
             const SizedBox(height: 24),
           ],
         ),
+      ),
       ),
     );
   }

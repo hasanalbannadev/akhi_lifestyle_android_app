@@ -31,18 +31,14 @@ class _DeliveryRowState extends ConsumerState<DeliveryRow> {
   Widget build(BuildContext context) {
     final zones = ref.watch(deliveryZonesProvider).valueOrNull ?? const <DeliveryZone>[];
     return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.blush,
-        borderRadius: BorderRadius.circular(12),
-      ),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(children: [
-            Icon(Icons.local_shipping_outlined, size: 18, color: AppColors.primary),
+            Icon(Icons.local_shipping_outlined, size: 16, color: AppColors.muted),
             SizedBox(width: 8),
-            Text('Delivery: 2-3 Days', style: TextStyle(fontWeight: FontWeight.w600)),
+            Text('Delivery: 2-3 Days', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500)),
           ]),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(

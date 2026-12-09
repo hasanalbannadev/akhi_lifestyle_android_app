@@ -17,8 +17,9 @@ class ProfileMenuTile extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
         onTap: onTap,
         dense: true,
+        horizontalTitleGap: 8,
         leading: Icon(icon, color: AppColors.primary),
-        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
-        trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.muted),
+        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13.5)),
+        trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.ink),
       );
 }

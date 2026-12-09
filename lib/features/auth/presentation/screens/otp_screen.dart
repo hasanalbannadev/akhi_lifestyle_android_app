@@ -56,7 +56,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     setState(() => _busy = true);
     try {
       await ref.read(authProvider.notifier).verifyOtp(widget.phone, code);
-      if (mounted) context.go(widget.from ?? Routes.home);
+      if (mounted) context.go(Routes.safeNext(widget.from));
     } catch (e) {
       if (mounted) {
         _code.clear();

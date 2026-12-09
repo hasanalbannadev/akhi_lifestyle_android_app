@@ -28,9 +28,11 @@ class OrdersScreen extends ConsumerWidget {
         appBar: AppBar(
           title: const Text('My Orders'),
           bottom: TabBar(
-            labelColor: AppColors.primary,
-            indicatorColor: AppColors.primary,
-            unselectedLabelColor: AppColors.muted,
+            labelColor: AppColors.ink,
+            indicatorColor: AppColors.kit[0],
+            unselectedLabelColor: AppColors.ink,
+            labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+            unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
             tabs: [for (final t in _tabs.keys) Tab(text: t)],
           ),
         ),

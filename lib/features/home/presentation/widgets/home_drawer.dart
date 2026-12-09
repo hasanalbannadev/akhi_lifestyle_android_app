@@ -26,6 +26,8 @@ class HomeDrawer extends StatelessWidget {
             _item(Icons.storefront_outlined, 'Shop', () => go(Routes.shopPath(title: 'All Products'))),
             _item(Icons.local_offer_outlined, 'Offers', () => go(Routes.offers)),
             _item(Icons.local_shipping_outlined, 'Track Order', () => go(Routes.track)),
+            _item(Icons.notifications_outlined, 'Notifications', () => go(Routes.notifications)),
+            _item(Icons.star_outline_rounded, 'My Reviews', () => go(Routes.myReviews)),
             _item(Icons.assignment_return_outlined, 'Returns & Refunds', () => go(Routes.returns)),
             _item(Icons.headset_mic_outlined, 'Support', () => go(Routes.support)),
           ],

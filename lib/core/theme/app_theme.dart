@@ -13,8 +13,17 @@ class AppTheme {
       ),
       scaffoldBackgroundColor: Colors.white,
     );
-    final text = GoogleFonts.hindSiliguriTextTheme(base.textTheme)
+    final body = GoogleFonts.interTextTheme(base.textTheme)
         .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink);
+    // Headings / titles / buttons use Poppins, body copy uses Inter.
+    TextStyle? h(TextStyle? t) => GoogleFonts.poppins(textStyle: t);
+    final text = body.copyWith(
+      displayLarge: h(body.displayLarge), displayMedium: h(body.displayMedium),
+      displaySmall: h(body.displaySmall), headlineLarge: h(body.headlineLarge),
+      headlineMedium: h(body.headlineMedium), headlineSmall: h(body.headlineSmall),
+      titleLarge: h(body.titleLarge), titleMedium: h(body.titleMedium),
+      titleSmall: h(body.titleSmall),
+    );
     final radius = BorderRadius.circular(12);
     OutlineInputBorder border(Color c) =>
         OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: c));
@@ -26,7 +35,7 @@ class AppTheme {
         foregroundColor: AppColors.ink,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: false,
+        centerTitle: true,
         titleTextStyle: text.titleMedium?.copyWith(
           fontWeight: FontWeight.w700,
           color: AppColors.ink,
@@ -34,10 +43,10 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.blush,
+        fillColor: Colors.white,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-        border: border(AppColors.line),
-        enabledBorder: border(AppColors.line),
+        border: border(const Color(0xFFE6DAE4)),
+        enabledBorder: border(const Color(0xFFE6DAE4)),
         focusedBorder: border(AppColors.primary),
         errorBorder: border(AppColors.danger),
         focusedErrorBorder: border(AppColors.danger),
@@ -49,7 +58,7 @@ class AppTheme {
           foregroundColor: Colors.white,
           disabledBackgroundColor: AppColors.primary.withOpacity(.4),
           elevation: 0,
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(borderRadius: radius),
         ),
       ),
@@ -57,7 +66,7 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.primary,
           side: const BorderSide(color: AppColors.primary),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(borderRadius: radius),
         ),
       ),
@@ -67,18 +76,21 @@ class AppTheme {
       dividerTheme: const DividerThemeData(color: AppColors.line, space: 1),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: Colors.white,
-        indicatorColor: AppColors.primarySoft,
+        indicatorColor: Colors.transparent,
+        elevation: 8,
+        shadowColor: AppColors.primary.withOpacity(.25),
+        surfaceTintColor: Colors.transparent,
         labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w500,
               color: s.contains(WidgetState.selected)
                   ? AppColors.primary
-                  : AppColors.muted,
+                  : AppColors.ink,
             )),
         iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
               color: s.contains(WidgetState.selected)
                   ? AppColors.primary
-                  : AppColors.muted,
+                  : AppColors.ink,
             )),
       ),
       checkboxTheme: CheckboxThemeData(

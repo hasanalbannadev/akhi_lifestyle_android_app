@@ -21,6 +21,7 @@ class WishlistHeart extends ConsumerWidget {
     return GestureDetector(
       onTap: () async {
         if (!ref.read(isLoggedInProvider)) {
+          showSnack(context, 'Please login first to save to your wishlist');
           context.push(Routes.loginFrom(GoRouterState.of(context).uri.toString()));
           return;
         }

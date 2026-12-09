@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:akhi_lifestyle/core/utils/format.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/widgets/app_image.dart';
 import 'package:akhi_lifestyle/features/auth/domain/entities/user.dart';
@@ -20,7 +22,6 @@ class UserAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: AppColors.primarySoft,
-        border: Border.all(color: AppColors.primary, width: 2),
       ),
       clipBehavior: Clip.antiAlias,
       alignment: Alignment.center,
@@ -45,25 +46,13 @@ class ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Stack(
-          alignment: Alignment.bottomRight,
-          children: [
-            UserAvatar(user: user),
-            GestureDetector(
-              onTap: onEdit,
-              child: const CircleAvatar(
-                radius: 13,
-                backgroundColor: AppColors.primary,
-                child: Icon(Icons.edit_rounded, size: 14, color: Colors.white),
-              ),
-            ),
-          ],
-        ),
+        GestureDetector(onTap: onEdit, child: UserAvatar(user: user)),
         const SizedBox(height: 10),
         Text(user.displayName,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            style: GoogleFonts.poppins(fontSize: 17, fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
-        Text('+88 ${user.phone}', style: const TextStyle(color: AppColors.muted)),
+        Text(prettyPhone(user.phone),
+            style: const TextStyle(color: AppColors.ink, fontSize: 12.5)),
       ],
     );
   }

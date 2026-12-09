@@ -32,8 +32,8 @@ class StatusChip extends StatelessWidget {
       case 'processing':
       case 'approved':
       case 'pickup':
-        return (AppColors.infoSoft, AppColors.info);
       case 'shipped':
+        return (AppColors.infoSoft, AppColors.info);
       case 'delivered':
       case 'paid':
       case 'received':
@@ -51,7 +51,7 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         decoration: BoxDecoration(
           color: bg ?? AppColors.pinkBg,
           borderRadius: BorderRadius.circular(20),

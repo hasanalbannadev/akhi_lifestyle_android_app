@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/widgets/app_button.dart';
+import 'package:akhi_lifestyle/features/checkout/presentation/widgets/success_badge.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key, required this.orderNo});
@@ -17,20 +18,16 @@ class OrderSuccessScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const CircleAvatar(
-                  radius: 48,
-                  backgroundColor: AppColors.primary,
-                  child: Icon(Icons.check_rounded, color: Colors.white, size: 56),
-                ),
-                const SizedBox(height: 20),
+                const SuccessBadge(),
+                const SizedBox(height: 8),
                 const Text('Order Placed Successfully!',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 8),
-                Text('Order No: #$orderNo', style: const TextStyle(fontWeight: FontWeight.w600)),
+                Text('Order No: #$orderNo', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                 const SizedBox(height: 12),
                 const Text('Thank you for shopping with us.\nWe\'ll notify you soon.',
-                    textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
+                    textAlign: TextAlign.center, style: TextStyle(color: AppColors.ink, fontSize: 13.5)),
                 const SizedBox(height: 28),
                 AppButton(
                   label: 'Track Order',
@@ -39,7 +36,7 @@ class OrderSuccessScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 AppButton(
                   label: 'Continue Shopping',
-                  outlined: true,
+                  neutral: true,
                   onPressed: () => context.go(Routes.home),
                 ),
               ],

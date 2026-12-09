@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/utils/format.dart';
 
@@ -18,9 +19,9 @@ class PriceTag extends StatelessWidget {
       runSpacing: 2,
       children: [
         Text(taka(price),
-            style: TextStyle(
-              fontSize: large ? 22 : 15,
-              fontWeight: FontWeight.w800,
+            style: GoogleFonts.poppins(
+              fontSize: large ? 24 : 14,
+              fontWeight: FontWeight.w700,
               color: AppColors.primary,
             )),
         if (off > 0)

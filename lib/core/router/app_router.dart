@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:akhi_lifestyle/core/widgets/web_page_screen.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/features/account/domain/entities/address.dart';
 import 'package:akhi_lifestyle/features/account/presentation/screens/address_form_screen.dart';
@@ -95,6 +96,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         return SslCommerzWebViewScreen(
             url: '${x['url'] ?? ''}', orderNo: '${x['orderNo'] ?? ''}');
       }),
+      _r(Routes.webPage, (s) => WebPageScreen(
+            path: s.uri.queryParameters['path'] ?? '/about',
+            title: s.uri.queryParameters['title'] ?? 'Akhi Lifestyle')),
       _r(Routes.orders, (_) => const OrdersScreen()),
       _r('/order/:orderNo', (s) => OrderDetailScreen(orderNo: s.pathParameters['orderNo']!)),
       _r(Routes.track, (_) => const TrackOrderScreen()),

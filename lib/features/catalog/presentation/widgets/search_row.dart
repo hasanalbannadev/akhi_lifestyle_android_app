@@ -23,13 +23,13 @@ class SearchRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
-              Icon(icon, size: 18, color: AppColors.muted),
+              Icon(icon, size: 18, color: AppColors.ink),
               const SizedBox(width: 14),
-              Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
+              Expanded(child: Text(text, style: const TextStyle(fontSize: 13))),
               if (onRemove != null)
                 GestureDetector(
                   onTap: onRemove,
-                  child: const Icon(Icons.close, size: 18, color: AppColors.muted),
+                  child: const Icon(Icons.close, size: 18, color: AppColors.ink),
                 ),
             ],
           ),
@@ -51,7 +51,7 @@ class SearchSectionTitle extends StatelessWidget {
           children: [
             Expanded(
               child: Text(title,
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
             ),
             if (action != null)
               GestureDetector(
@@ -59,8 +59,8 @@ class SearchSectionTitle extends StatelessWidget {
                 child: Text(action!,
                     style: const TextStyle(
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 12.5)),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 11.5)),
               ),
           ],
         ),

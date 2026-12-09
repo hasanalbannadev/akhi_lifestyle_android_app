@@ -28,9 +28,14 @@ class Routes {
   static const offers = '/offers';
   static const settings = '/settings';
   static const payWeb = '/pay-web';
+  static const webPage = '/page';
 
   static String loginFrom(String from) =>
       '/login?from=${Uri.encodeComponent(from)}';
+  /// Same rule as the website's safeNext(): only in-app paths, default = account.
+  static String safeNext(String? n) =>
+      n != null && n.startsWith('/') && !n.startsWith('//') ? n : profile;
+
   static String otpPath(String phone, {String? from}) =>
       '/otp?phone=${Uri.encodeComponent(phone)}'
       '${from == null ? '' : '&from=${Uri.encodeComponent(from)}'}';
@@ -40,6 +45,10 @@ class Routes {
   static String orderSuccessPath(String orderNo) => '/order-success/$orderNo';
   static String returnRequestPath(String orderNo) => '/return-request/$orderNo';
   static String offerPath(String slug) => '/offer/$slug';
+
+  /// A page of the shop website shown inside the app (about, privacy, ...).
+  static String webPagePath(String path, String title) =>
+      '/page?path=${Uri.encodeComponent(path)}&title=${Uri.encodeComponent(title)}';
 
   /// Product listing (category / search / all products).
   static String shopPath({String? category, String? query, String? title}) {

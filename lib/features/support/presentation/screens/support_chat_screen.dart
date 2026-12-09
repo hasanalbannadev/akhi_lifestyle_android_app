@@ -9,11 +9,9 @@ import 'package:akhi_lifestyle/features/auth/presentation/providers/auth_provide
 import 'package:akhi_lifestyle/features/support/domain/entities/support_msg.dart';
 import 'package:akhi_lifestyle/features/support/presentation/providers/support_provider.dart';
 import 'package:akhi_lifestyle/features/support/presentation/widgets/chat_bubble.dart';
+import 'package:akhi_lifestyle/features/support/presentation/widgets/chat_catalog.dart';
 import 'package:akhi_lifestyle/features/support/presentation/widgets/chat_composer.dart';
-
-const _greeting = 'Assalamu alaikum! 🛍️ Welcome to Akhi Lifestyle.\n'
-    'Ask us anything about products, prices, orders or delivery. You can send photos too.\n'
-    'Our team will reply very soon 💖';
+import 'package:akhi_lifestyle/features/support/presentation/widgets/edit_banner.dart';
 
 class SupportChatScreen extends ConsumerStatefulWidget {
   const SupportChatScreen({super.key});
@@ -28,6 +26,7 @@ class _ChatState extends ConsumerState<SupportChatScreen> {
   final _msgs = <SupportMsg>[];
   final _photos = <String>[];
   Timer? _timer;
+  SupportMsg? _editing;
   bool _busy = false;
 
   @override
@@ -57,6 +56,20 @@ class _ChatState extends ConsumerState<SupportChatScreen> {
     } catch (_) {}
   }
 
+  void _startEdit(SupportMsg m) => setState(() {
+        _editing = m;
+        _text.text = m.text ?? '';
+        _photos
+          ..clear()
+          ..addAll(m.images);
+      });
+
+  void _stopEdit() {
+    _editing = null;
+    _photos.clear();
+    _text.clear();
+  }
+
   void _toBottom() => WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
       });
@@ -79,12 +92,18 @@ class _ChatState extends ConsumerState<SupportChatScreen> {
     if (t.isEmpty && _photos.isEmpty) return;
     setState(() => _busy = true);
     try {
-      final m = await ref.read(supportRepositoryProvider).send(t, List.of(_photos));
+      final repo = ref.read(supportRepositoryProvider);
+      final e = _editing;
+      final m = e == null ? await repo.send(t, List.of(_photos)) : await repo.edit(e.id, t, List.of(_photos));
       if (!mounted) return;
       setState(() {
-        _msgs.add(m);
-        _photos.clear();
-        _text.clear();
+        if (e == null) {
+          _msgs.add(m);
+        } else {
+          final i = _msgs.indexWhere((x) => x.id == e.id);
+          if (i >= 0) _msgs[i] = m;
+        }
+        _stopEdit();
       });
       _toBottom();
     } catch (e) {
@@ -109,11 +128,13 @@ class _ChatState extends ConsumerState<SupportChatScreen> {
             controller: _scroll,
             padding: const EdgeInsets.all(12),
             children: [
-              const ChatBubble(greeting: _greeting),
-              for (final m in _msgs) ChatBubble(msg: m),
+              const ChatBubble(greeting: chatGreeting),
+              const ChatCatalog(),
+              for (final m in _msgs) ChatBubble(msg: m, onLongPress: () => _startEdit(m)),
             ],
           ),
         ),
+        if (_editing != null) EditBanner(onCancel: () => setState(_stopEdit)),
         ChatComposer(
           controller: _text,
           photos: _photos,

@@ -16,7 +16,7 @@ class AppConfig {
   );
 
   static const shopName = 'Akhi Lifestyle';
-  static const tagline = 'Fashion · Beauty · More';
+  static const tagline = 'Fashion  •  Beauty  •  More';
   static const slogan = 'Shop Smart… Live Stylish…';
 
   // Support contacts (set with --dart-define, or leave empty to hide the action).

@@ -51,3 +51,11 @@ final productReviewsProvider =
 final deliveryZonesProvider = FutureProvider<List<DeliveryZone>>(
   (ref) => ref.watch(catalogRepositoryProvider).zones(),
 );
+
+/// Number of products in a category (shown as "(1245)" on category tiles).
+final categoryCountProvider = FutureProvider.family<int, String>((ref, slug) async {
+  final r = await ref
+      .watch(catalogRepositoryProvider)
+      .products(ProductQuery(category: slug, pageSize: 1));
+  return r.total;
+});

@@ -26,7 +26,7 @@ class BuyBar extends StatelessWidget {
                     child: AppButton(
                         label: 'Add to Cart',
                         icon: Icons.shopping_bag_outlined,
-                        outlined: true,
+                        neutral: true,
                         onPressed: busy ? null : onAdd),
                   ),
                   const SizedBox(width: 12),

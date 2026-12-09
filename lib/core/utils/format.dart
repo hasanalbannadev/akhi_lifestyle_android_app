@@ -60,3 +60,10 @@ String prettify(String? s) {
   final t = s.replaceAll('_', ' ');
   return t[0].toUpperCase() + t.substring(1);
 }
+
+/// "01712345678" -> "+880 1712 345678"
+String prettyPhone(String raw) {
+  final p = normalizePhone(raw);
+  if (p.length != 11) return raw;
+  return '+880 ${p.substring(1, 5)} ${p.substring(5)}';
+}

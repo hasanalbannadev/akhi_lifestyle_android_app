@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:akhi_lifestyle/core/providers/core_providers.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
-import 'package:akhi_lifestyle/core/widgets/app_logo.dart';
 import 'package:akhi_lifestyle/features/auth/presentation/providers/auth_provider.dart';
+import 'package:akhi_lifestyle/features/splash/presentation/widgets/splash_logo.dart';
 import 'package:akhi_lifestyle/features/splash/presentation/widgets/wave_painter.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -41,7 +41,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         child: Stack(
           children: [
             const Positioned.fill(child: CustomPaint(painter: WavePainter())),
-            const Center(child: AppLogo(size: 96, light: true)),
+            const Center(child: SplashLogo()),
             Positioned(
               left: 0,
               right: 0,
@@ -55,7 +55,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       height: 7,
                       margin: const EdgeInsets.symmetric(horizontal: 3),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(i == 1 ? 1 : .5),
+                        color: i == 1 ? AppColors.primary : Colors.white,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),

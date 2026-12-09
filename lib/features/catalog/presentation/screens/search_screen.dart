@@ -55,6 +55,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             onChanged: _onChanged,
             onSubmitted: _go,
             decoration: InputDecoration(
+              fillColor: Colors.white,
               hintText: 'Search products...',
               prefixIcon: const Icon(Icons.search, size: 20),
               contentPadding: const EdgeInsets.symmetric(vertical: 10),
@@ -107,7 +108,6 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         for (final r in recent)
           SearchRow(
             text: r,
-            icon: Icons.history,
             onTap: () => _go(r),
             onRemove: () => notifier.remove(r),
           ),

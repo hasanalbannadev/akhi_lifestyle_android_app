@@ -41,10 +41,12 @@ class AddressesScreen extends ConsumerWidget {
         value: list,
         onRetry: () => ref.invalidate(addressesProvider),
         builder: (items) => items.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.location_off_rounded,
                 title: 'No saved addresses',
-                subtitle: 'Add an address for faster checkout.')
+                subtitle: 'Add an address for faster checkout.',
+                actionLabel: '+ Add New Address',
+                onAction: () => context.push(Routes.addressForm))
             : ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
@@ -52,18 +54,13 @@ class AddressesScreen extends ConsumerWidget {
                     AddressCard(
                         address: a,
                         onAction: (x) => _act(context, ref, a, x)),
+                  AppButton(
+                    label: '+ Add New Address',
+                    outlined: true,
+                    onPressed: () => context.push(Routes.addressForm),
+                  ),
                 ],
               ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: AppButton(
-            label: '+ Add New Address',
-            outlined: true,
-            onPressed: () => context.push(Routes.addressForm),
-          ),
-        ),
       ),
     );
   }

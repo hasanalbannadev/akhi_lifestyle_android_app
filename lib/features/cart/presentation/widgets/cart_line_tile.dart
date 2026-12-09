@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
@@ -25,8 +26,11 @@ class CartLineTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.line),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
+        boxShadow: const [
+          BoxShadow(color: Color(0x14E62A78), blurRadius: 10, offset: Offset(0, 3)),
+        ],
       ),
       child: Row(children: [
         InkWell(
@@ -39,23 +43,37 @@ class CartLineTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(l.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontWeight: FontWeight.w700)),
+                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
               if (l.colorName != null)
                 Text(l.colorName!, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
               const SizedBox(height: 2),
               Text(taka(l.unitPrice),
-                  style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w800)),
+                  style: GoogleFonts.poppins(
+                      color: AppColors.primary, fontWeight: FontWeight.w700, fontSize: 15)),
               if (!l.inStock)
                 const Text('Out of stock',
                     style: TextStyle(color: AppColors.danger, fontSize: 12)),
-              Row(children: [
-                _Step(Icons.remove, l.quantity > 1 ? () => onQty(l.quantity - 1) : null),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text('${l.quantity}', style: const TextStyle(fontWeight: FontWeight.w700)),
+              Container(
+                margin: const EdgeInsets.only(top: 6),
+                decoration: BoxDecoration(
+                  border: Border.all(color: const Color(0xFFE6DAE4)),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                _Step(Icons.add, l.quantity < 50 ? () => onQty(l.quantity + 1) : null),
-              ]),
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  _Step(Icons.remove, l.quantity > 1 ? () => onQty(l.quantity - 1) : null),
+                  Container(
+                    width: 34,
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      border: Border.symmetric(
+                          vertical: BorderSide(color: Color(0xFFE6DAE4))),
+                    ),
+                    child: Text('${l.quantity}',
+                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                  ),
+                  _Step(Icons.add, l.quantity < 50 ? () => onQty(l.quantity + 1) : null),
+                ]),
+              ),
             ],
           ),
         ),
@@ -77,14 +95,10 @@ class _Step extends StatelessWidget {
   @override
   Widget build(BuildContext context) => InkWell(
         onTap: onTap,
-        child: Container(
+        child: SizedBox(
           width: 28,
-          height: 28,
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.line),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Icon(icon, size: 16, color: onTap == null ? AppColors.muted : AppColors.primary),
+          height: 26,
+          child: Icon(icon, size: 15, color: onTap == null ? AppColors.muted : AppColors.primary),
         ),
       );
 }

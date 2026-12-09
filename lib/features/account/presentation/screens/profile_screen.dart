@@ -54,18 +54,34 @@ class ProfileScreen extends ConsumerWidget {
       ];
     }
     return [
-      t(Icons.receipt_long_rounded, 'My Orders', () => context.push(Routes.orders)),
-      t(Icons.favorite_rounded, 'Wishlist', () => context.go(Routes.wishlist)),
-      t(Icons.location_on_rounded, 'Addresses', () => context.push(Routes.addresses)),
-      t(Icons.credit_card_rounded, 'Payment Methods', () => context.push(Routes.payments)),
-      t(Icons.assignment_return_rounded, 'Returns & Refunds', () => context.push(Routes.returns)),
-      t(Icons.star_rounded, 'My Reviews', () => context.push(Routes.myReviews)),
-      t(Icons.notifications_rounded, 'Notifications', () => context.push(Routes.notifications)),
-      t(Icons.local_shipping_outlined, 'Track Order', () => context.push(Routes.track)),
-      t(Icons.headset_mic_rounded, 'Support', () => context.push(Routes.support)),
-      t(Icons.settings_rounded, 'Settings', () => context.push(Routes.settings)),
+      _card([
+        t(Icons.receipt_long_rounded, 'My Orders', () => context.push(Routes.orders)),
+        t(Icons.favorite_rounded, 'Wishlist', () => context.go(Routes.wishlist)),
+        t(Icons.location_on_rounded, 'Addresses', () => context.push(Routes.addresses)),
+        t(Icons.credit_card_rounded, 'Payment Methods', () => context.push(Routes.payments)),
+        t(Icons.assignment_return_rounded, 'Returns & Refunds', () => context.push(Routes.returns)),
+        t(Icons.headset_mic_rounded, 'Support', () => context.push(Routes.support)),
+        t(Icons.settings_rounded, 'Settings', () => context.push(Routes.settings)),
+      ]),
     ];
   }
+
+  Widget _card(List<Widget> tiles) => Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: const [
+            BoxShadow(color: Color(0x14E62A78), blurRadius: 12, offset: Offset(0, 3)),
+          ],
+        ),
+        child: Column(children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const Divider(height: 1, indent: 52, endIndent: 12),
+            tiles[i],
+          ],
+        ]),
+      );
 
   Widget _logout(BuildContext context, WidgetRef ref) => Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),

@@ -46,7 +46,7 @@ class NotifTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        color: unread ? AppColors.blush : Colors.transparent,
+        color: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
@@ -62,7 +62,7 @@ class NotifTile extends StatelessWidget {
                 children: [
                   Text(item.text,
                       style: TextStyle(
-                          fontWeight: unread ? FontWeight.w700 : FontWeight.w500)),
+                          fontWeight: unread ? FontWeight.w700 : FontWeight.w600, fontSize: 13.5)),
                   const SizedBox(height: 2),
                   Text(timeAgo(item.createdAt),
                       style: const TextStyle(color: AppColors.muted, fontSize: 12)),

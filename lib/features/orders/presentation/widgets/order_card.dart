@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
@@ -21,20 +22,23 @@ class OrderCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.line),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
+        boxShadow: const [
+          BoxShadow(color: Color(0x14E62A78), blurRadius: 10, offset: Offset(0, 3)),
+        ],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
             child: Text('#${o.displayNo}',
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14)),
           ),
           StatusChip.status(o.status),
         ]),
         const SizedBox(height: 4),
         Text('${taka(o.total)} · ${formatDate(o.createdAt)}',
-            style: const TextStyle(color: AppColors.muted, fontSize: 13)),
+            style: const TextStyle(color: AppColors.ink, fontSize: 12.5)),
         if (open) ...[
           const SizedBox(height: 12),
           OrderTimeline(status: o.status, compact: true),
@@ -42,7 +46,8 @@ class OrderCard extends StatelessWidget {
         const SizedBox(height: 12),
         AppButton(
           label: open ? 'Track Order' : 'View Details',
-          outlined: !open,
+          outlined: open,
+          neutral: !open,
           height: 42,
           onPressed: () => context.push(Routes.orderPath(o.orderNo)),
         ),

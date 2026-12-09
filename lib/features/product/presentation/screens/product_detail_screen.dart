@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
@@ -13,6 +14,7 @@ import 'package:akhi_lifestyle/features/catalog/presentation/providers/catalog_p
 import 'package:akhi_lifestyle/features/product/presentation/widgets/buy_bar.dart';
 import 'package:akhi_lifestyle/features/product/presentation/widgets/color_selector.dart';
 import 'package:akhi_lifestyle/features/product/presentation/widgets/delivery_row.dart';
+import 'package:akhi_lifestyle/features/product/presentation/widgets/return_policy_tile.dart';
 import 'package:akhi_lifestyle/features/product/presentation/widgets/product_gallery.dart';
 import 'package:akhi_lifestyle/features/product/presentation/widgets/related_products.dart';
 import 'package:akhi_lifestyle/features/product/presentation/widgets/reviews_section.dart';
@@ -78,7 +80,7 @@ class _ProductDetailState extends ConsumerState<ProductDetailScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(p.name,
-                            style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                            style: GoogleFonts.poppins(fontSize: 17, height: 1.3, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 6),
                         PriceTag(price: p.price, compareAt: p.compareAtPrice, large: true),
                         if (reviews != null && reviews.count > 0) ...[
@@ -106,7 +108,9 @@ class _ProductDetailState extends ConsumerState<ProductDetailScreen> {
                           const SizedBox(height: 6),
                           Text(p.description!.replaceAll(RegExp(r'<[^>]*>'), ' ').trim()),
                         ],
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 8),
+                        const ReturnPolicyTile(),
+                        const SizedBox(height: 8),
                         ReviewsSection(slug: p.slug, name: p.name),
                       ],
                     ),

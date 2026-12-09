@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:akhi_lifestyle/core/config/app_config.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
+import 'package:akhi_lifestyle/core/widgets/hanger_icon.dart';
 
+/// Hanger mark + stacked "Akhi / Lifestyle" wordmark (+ optional tagline).
 class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.size = 72, this.light = false, this.showText = true});
 
@@ -13,26 +15,25 @@ class AppLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = light ? Colors.white : AppColors.primary;
+    final font = size * .62;
+    TextStyle word() => GoogleFonts.poppins(
+        fontSize: font, fontWeight: FontWeight.w600, height: .98, color: color,
+        letterSpacing: -.5);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(size / 4),
-          child: Image.asset('assets/images/logo.png',
-              width: size,
-              height: size,
-              errorBuilder: (_, __, ___) =>
-                  Icon(Icons.checkroom_rounded, size: size, color: color)),
-        ),
+        HangerIcon(size: size * .72, color: color),
         if (showText) ...[
-          const SizedBox(height: 8),
-          Text(AppConfig.shopName,
-              style: GoogleFonts.pacifico(fontSize: size / 2.6, color: color)),
-          Text(AppConfig.tagline,
-              style: TextStyle(
-                  fontSize: 11,
-                  letterSpacing: .5,
-                  color: light ? Colors.white70 : AppColors.muted)),
+          SizedBox(height: size * .06),
+          Text('Akhi', style: word()),
+          Text('Lifestyle', style: word()),
+          if (light) ...[
+            SizedBox(height: size * .12),
+            Text(AppConfig.tagline,
+                style: GoogleFonts.poppins(
+                    fontSize: size * .14, fontWeight: FontWeight.w500,
+                    color: Colors.white)),
+          ],
         ],
       ],
     );

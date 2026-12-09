@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/utils/snack.dart';
 import 'package:akhi_lifestyle/core/widgets/app_button.dart';
@@ -10,6 +13,7 @@ import 'package:akhi_lifestyle/features/cart/presentation/providers/cart_provide
 import 'package:akhi_lifestyle/features/cart/presentation/providers/coupon_provider.dart';
 import 'package:akhi_lifestyle/features/cart/presentation/widgets/coupon_box.dart';
 import 'package:akhi_lifestyle/features/checkout/presentation/providers/checkout_provider.dart';
+import 'package:akhi_lifestyle/features/checkout/presentation/providers/min_order_provider.dart';
 import 'package:akhi_lifestyle/features/checkout/presentation/widgets/address_section.dart';
 import 'package:akhi_lifestyle/features/checkout/presentation/widgets/payment_section.dart';
 import 'package:akhi_lifestyle/features/checkout/presentation/widgets/place_order.dart';
@@ -52,7 +56,12 @@ class _CheckoutState extends ConsumerState<CheckoutScreen> {
     final address = pickAddress(addresses, ref.watch(selectedAddressIdProvider));
     final cart = ref.watch(cartProvider).valueOrNull;
     return Scaffold(
-      appBar: AppBar(title: const Text('Checkout')),
+      appBar: AppBar(title: const Text('Checkout'), actions: [
+        IconButton(
+          onPressed: () => context.go(Routes.cart),
+          icon: const Icon(Icons.shopping_cart_outlined, color: AppColors.primary),
+        ),
+      ]),
       body: AsyncView<PaymentOptions>(
         value: options,
         onRetry: () => ref.invalidate(paymentOptionsProvider),
@@ -104,6 +113,11 @@ class _CheckoutState extends ConsumerState<CheckoutScreen> {
       return;
     }
     if (!_form.currentState!.validate()) return;
+    final min = ref.read(minOrderAmountProvider).valueOrNull ?? 0;
+    if ((ref.read(cartProvider).valueOrNull?.subtotal ?? 0) < min) {
+      showSnack(context, 'Minimum order is ৳${min.toStringAsFixed(0)}', error: true);
+      return;
+    }
     setState(() => _busy = true);
     try {
       await placeOrder(ref, context,
@@ -127,6 +141,6 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
-        child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.ink)),
+        child: Text(text, style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.ink)),
       );
 }

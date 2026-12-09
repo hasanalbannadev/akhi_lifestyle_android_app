@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
+import 'package:akhi_lifestyle/features/checkout/presentation/widgets/pay_logos.dart';
 import 'package:akhi_lifestyle/features/payments/domain/entities/payments.dart';
 import 'package:akhi_lifestyle/features/payments/presentation/widgets/manual_pay_fields.dart';
 
@@ -27,7 +28,7 @@ class PaymentSection extends StatelessWidget {
         dense: true,
         contentPadding: EdgeInsets.zero,
         activeColor: AppColors.primary,
-        title: Text(title),
+        title: Text(title, style: const TextStyle(fontSize: 13.5)),
         secondary: trailing,
       );
 
@@ -39,9 +40,9 @@ class PaymentSection extends StatelessWidget {
       children: [
         if (options.codEnabled) _tile('cod', 'Cash on Delivery'),
         if (options.sslEnabled)
-          _tile('sslcommerz', 'SSLCommerz',
-              trailing: const Icon(Icons.credit_card, color: AppColors.primary)),
-        for (final m in options.methods) _tile(m.key, m.title),
+          _tile('sslcommerz', 'SSLCommerz', trailing: const PayLogo('sslcommerz')),
+        for (final m in options.methods)
+          _tile(m.key, m.title, trailing: PayLogo('${m.key} ${m.title}')),
         if (account != null) ManualPayFields(account: account, sender: sender, trx: trx),
       ],
     );

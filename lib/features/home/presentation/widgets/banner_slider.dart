@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/features/home/domain/entities/banner.dart';
 import 'package:akhi_lifestyle/features/home/presentation/providers/home_providers.dart';
 import 'package:akhi_lifestyle/features/home/presentation/widgets/banner_slide.dart';
+import 'package:akhi_lifestyle/features/home/presentation/widgets/default_banner.dart';
 
 /// Auto-advancing hero banners with dots. Hidden when there are none.
 class BannerSlider extends ConsumerStatefulWidget {
@@ -40,30 +40,24 @@ class _BannerSliderState extends ConsumerState<BannerSlider> {
     super.dispose();
   }
 
-  void _open(HomeBanner b) {
-    final link = b.linkUrl;
-    if (link != null && link.startsWith('http')) {
-      launchUrl(Uri.parse(link), mode: LaunchMode.externalApplication);
-    } else {
-      context.push(Routes.offers);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final banners = ref.watch(bannersProvider('hero')).valueOrNull ?? const <HomeBanner>[];
     _count = banners.length;
-    if (banners.isEmpty) return const SizedBox.shrink();
+    if (banners.isEmpty) {
+      return SizedBox(
+          height: 172,
+          child: DefaultBanner(onTap: () => context.push(Routes.offers)));
+    }
     return Column(
       children: [
         SizedBox(
-          height: 160,
+          height: 172,
           child: PageView.builder(
             controller: _controller,
             itemCount: banners.length,
             onPageChanged: (i) => setState(() => _index = i),
-            itemBuilder: (_, i) =>
-                BannerSlide(banner: banners[i], onTap: () => _open(banners[i])),
+            itemBuilder: (_, i) => BannerSlide(banner: banners[i]),
           ),
         ),
         if (banners.length > 1)

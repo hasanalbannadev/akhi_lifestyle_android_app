@@ -24,7 +24,9 @@ class ProductCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.line),
+          boxShadow: const [
+            BoxShadow(color: Color(0x14E62A78), blurRadius: 10, offset: Offset(0, 3)),
+          ],
         ),
         padding: const EdgeInsets.all(6),
         child: Column(
@@ -62,7 +64,7 @@ class ProductCard extends StatelessWidget {
             Text(p.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12.5)),
             const SizedBox(height: 2),
             PriceTag(price: p.price, compareAt: p.compareAtPrice),
           ],

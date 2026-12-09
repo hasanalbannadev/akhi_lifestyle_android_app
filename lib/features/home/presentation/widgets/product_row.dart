@@ -21,6 +21,8 @@ class ProductRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final async = ref.watch(provider);
+    // nothing to show (e.g. no best sellers yet): hide the whole section
+    if (async.valueOrNull?.isEmpty ?? false) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -21,55 +21,73 @@ class AddressCard extends StatelessWidget {
     }
   }
 
+  void _actions(BuildContext context) => showModalBottomSheet<void>(
+        context: context,
+        builder: (c) => SafeArea(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            for (final (a, label, icon) in [
+              (AddressAction.edit, 'Edit', Icons.edit_outlined),
+              if (!address.isDefault)
+                (AddressAction.makeDefault, 'Set as default', Icons.check_circle_outline),
+              (AddressAction.delete, 'Delete', Icons.delete_outline_rounded),
+            ])
+              ListTile(
+                leading: Icon(icon, color: AppColors.primary),
+                title: Text(label),
+                onTap: () {
+                  Navigator.pop(c);
+                  onAction(a);
+                },
+              ),
+          ]),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-            color: address.isDefault ? AppColors.primary : AppColors.line,
-            width: address.isDefault ? 1.6 : 1),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(_icon, color: AppColors.primary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [
-                  Text(address.label ?? 'Address',
-                      style: const TextStyle(fontWeight: FontWeight.w800)),
-                  if (address.isDefault) ...[
-                    const SizedBox(width: 6),
-                    const Icon(Icons.check_circle_rounded,
-                        size: 16, color: AppColors.primary),
-                  ],
-                ]),
-                const SizedBox(height: 2),
-                Text('${address.recipientName} · ${address.phone}',
-                    style: const TextStyle(fontSize: 13)),
-                Text(address.oneLine,
-                    style: const TextStyle(fontSize: 13, color: AppColors.muted)),
-              ],
+    final d = address.isDefault;
+    return GestureDetector(
+      onTap: () => _actions(context),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: d ? const Color(0xFFFEF1F8) : Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: d ? const Color(0xFFF7B6D4) : AppColors.line),
+          boxShadow: const [
+            BoxShadow(color: Color(0x12E62A78), blurRadius: 10, offset: Offset(0, 3)),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: const BoxDecoration(
+                  color: AppColors.pinkBg, shape: BoxShape.circle),
+              child: Icon(_icon, color: AppColors.primary, size: 18),
             ),
-          ),
-          PopupMenuButton<AddressAction>(
-            onSelected: onAction,
-            itemBuilder: (_) => [
-              const PopupMenuItem(value: AddressAction.edit, child: Text('Edit')),
-              if (!address.isDefault)
-                const PopupMenuItem(
-                    value: AddressAction.makeDefault, child: Text('Set as default')),
-              const PopupMenuItem(value: AddressAction.delete, child: Text('Delete')),
-            ],
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(address.label ?? 'Address',
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                  const SizedBox(height: 2),
+                  Text(address.oneLine,
+                      style: const TextStyle(fontSize: 12.5, color: AppColors.ink)),
+                  Text('${address.recipientName} · ${address.phone}',
+                      style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                ],
+              ),
+            ),
+            Icon(d ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                size: 20, color: d ? AppColors.primary : AppColors.muted),
+          ],
+        ),
       ),
     );
   }

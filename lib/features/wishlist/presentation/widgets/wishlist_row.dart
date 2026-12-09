@@ -22,8 +22,11 @@ class WishlistRow extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColors.line),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(14),
+          boxShadow: const [
+            BoxShadow(color: Color(0x14E62A78), blurRadius: 10, offset: Offset(0, 3)),
+          ],
         ),
         child: Row(
           children: [
@@ -34,7 +37,7 @@ class WishlistRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w600)),
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                   const SizedBox(height: 4),
                   PriceTag(price: p.price, compareAt: p.compareAtPrice),
                   if (p.inStock)

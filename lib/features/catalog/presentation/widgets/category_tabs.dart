@@ -43,14 +43,15 @@ class CategoryTabs extends StatelessWidget {
           decoration: BoxDecoration(
             border: Border(
               bottom: BorderSide(
-                  color: active ? AppColors.primary : Colors.transparent,
-                  width: 2.5),
+                  color: active ? AppColors.kit[0] : Colors.transparent,
+                  width: 2),
             ),
           ),
           child: Text(label,
               style: TextStyle(
-                fontWeight: FontWeight.w700,
-                color: active ? AppColors.primary : AppColors.muted,
+                fontSize: 13,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                color: active ? AppColors.ink : AppColors.ink,
               )),
         ),
       );

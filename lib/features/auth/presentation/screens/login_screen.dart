@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/utils/format.dart';
@@ -53,13 +54,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => context.go(Routes.home),
-                child: const Text('Skip for now'),
-              ),
-            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -67,12 +61,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   key: _form,
                   child: Column(
                     children: [
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 40),
                       const AppLogo(size: 76),
                       const SizedBox(height: 28),
-                      const Text('Login to Your Account',
-                          style: TextStyle(
-                              fontSize: 19, fontWeight: FontWeight.w800)),
+                      Text('Login to Your Account',
+                          style: GoogleFonts.poppins(
+                              fontSize: 17, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 6),
                       const Text('Enter your mobile number',
                           style: TextStyle(color: AppColors.muted)),
@@ -91,10 +85,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       const SizedBox(height: 16),
                       AppButton(label: 'Send OTP', onPressed: _send, loading: _busy),
                       const SizedBox(height: 14),
-                      const Text(
-                        'By continuing, you agree to our\nTerms & Conditions',
+                      const Text.rich(
+                        TextSpan(text: 'By continuing, you agree to our\n', children: [
+                          TextSpan(
+                              text: 'Terms & Conditions',
+                              style: TextStyle(fontWeight: FontWeight.w700)),
+                        ]),
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: AppColors.muted),
+                        style: TextStyle(fontSize: 11.5, color: AppColors.ink),
                       ),
                     ],
                   ),

@@ -21,7 +21,8 @@ class HomeAppBar extends ConsumerWidget implements PreferredSizeWidget {
       centerTitle: true,
       title: Text(
         AppConfig.shopName,
-        style: GoogleFonts.pacifico(fontSize: 22, color: AppColors.primary),
+        style: GoogleFonts.poppins(
+            fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.primary),
       ),
       actions: [
         IconButton(

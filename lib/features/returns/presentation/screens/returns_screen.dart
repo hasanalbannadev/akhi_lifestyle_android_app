@@ -24,18 +24,15 @@ class ReturnsScreen extends ConsumerWidget {
             child: ListView(padding: const EdgeInsets.all(16), children: [
               Container(
                 padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: AppColors.pinkBg,
-                  borderRadius: BorderRadius.circular(16),
-                ),
+                decoration: const BoxDecoration(),
                 child: Column(children: [
-                  const Icon(Icons.inventory_2_outlined, size: 48, color: AppColors.primary),
+                  Image.asset('assets/images/return_box.png', height: 96),
                   const SizedBox(height: 8),
                   const Text('Easy Return Policy',
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   const Text('Hassle-free return within 7 days of delivery.',
-                      textAlign: TextAlign.center, style: TextStyle(color: AppColors.muted)),
+                      textAlign: TextAlign.center, style: TextStyle(color: AppColors.ink, fontSize: 13)),
                   const SizedBox(height: 12),
                   AppButton(
                     label: 'Request Return',

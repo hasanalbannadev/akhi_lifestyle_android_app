@@ -58,7 +58,7 @@ class CartScreen extends ConsumerWidget {
                         onRemove: () => _run(context,
                             () => notifier.remove(l.productId, colorId: l.colorId)),
                       ),
-                    CouponBox(subtotal: cart.subtotal),
+                    CouponBox(subtotal: cart.subtotal, compact: true),
                   ],
                 ),
               ),
@@ -73,7 +73,7 @@ class CartScreen extends ConsumerWidget {
                 top: false,
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    const Text('Subtotal', style: TextStyle(fontWeight: FontWeight.w600)),
+                    const Text('Subtotal', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
                     Text(taka(cart.subtotal),
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   ]),

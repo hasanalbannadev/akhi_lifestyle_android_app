@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:akhi_lifestyle/core/config/app_config.dart';
 import 'package:akhi_lifestyle/core/providers/core_providers.dart';
+import 'package:akhi_lifestyle/core/router/routes.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/utils/dialogs.dart';
 import 'package:akhi_lifestyle/features/account/presentation/widgets/profile_menu_tile.dart';
@@ -19,9 +19,8 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   static const _key = 'notif_enabled';
 
-  Future<void> _open(String path) =>
-      launchUrl(Uri.parse('${AppConfig.siteUrl}$path'),
-          mode: LaunchMode.externalApplication);
+  void _open(String path, String title) =>
+      context.push(Routes.webPagePath(path, title));
 
   @override
   Widget build(BuildContext context) {
@@ -48,19 +47,19 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ProfileMenuTile(
               icon: Icons.assignment_return_rounded,
               label: 'Return & Refund Policy',
-              onTap: () => _open('/return-policy')),
+              onTap: () => _open('/return-policy', 'Return Policy')),
           ProfileMenuTile(
               icon: Icons.privacy_tip_rounded,
               label: 'Privacy Policy',
-              onTap: () => _open('/privacy')),
+              onTap: () => _open('/privacy', 'Privacy Policy')),
           ProfileMenuTile(
               icon: Icons.gavel_rounded,
               label: 'Terms & Conditions',
-              onTap: () => _open('/terms')),
+              onTap: () => _open('/terms', 'Terms & Conditions')),
           ProfileMenuTile(
               icon: Icons.info_outline_rounded,
               label: 'About Us',
-              onTap: () => _open('/about')),
+              onTap: () => _open('/about', 'About Us')),
           const Divider(),
           ProfileMenuTile(
             icon: Icons.logout_rounded,

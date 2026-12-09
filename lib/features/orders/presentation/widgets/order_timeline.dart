@@ -24,8 +24,8 @@ class OrderTimeline extends StatelessWidget {
         height: 18,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: done ? AppColors.primary : Colors.white,
-          border: Border.all(color: done ? AppColors.primary : AppColors.line, width: 2),
+          color: done ? AppColors.primary : const Color(0xFFB9B0BE),
+          border: Border.all(color: done ? AppColors.primary : const Color(0xFFB9B0BE), width: 2),
         ),
         child: done ? const Icon(Icons.check, size: 11, color: Colors.white) : null,
       );
@@ -36,7 +36,7 @@ class OrderTimeline extends StatelessWidget {
             _dot(i <= idx),
             const SizedBox(height: 4),
             Text(AppStrings.orderStepLabel[steps[i]] ?? '',
-                style: const TextStyle(fontSize: 10, color: AppColors.muted)),
+                style: const TextStyle(fontSize: 9.5, color: AppColors.ink)),
           ]),
           if (i < steps.length - 1)
             Expanded(

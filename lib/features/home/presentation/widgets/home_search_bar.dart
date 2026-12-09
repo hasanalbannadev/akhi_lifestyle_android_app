@@ -17,13 +17,15 @@ class HomeSearchBar extends StatelessWidget {
             height: 46,
             padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
-              color: AppColors.blush,
+              color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: AppColors.line),
+              boxShadow: const [
+                BoxShadow(color: Color(0x1AE62A78), blurRadius: 10, offset: Offset(0, 3)),
+              ],
             ),
             child: const Row(
               children: [
-                Icon(Icons.search, color: AppColors.muted, size: 20),
+                Icon(Icons.search, color: AppColors.ink, size: 20),
                 SizedBox(width: 10),
                 Text('Search products...',
                     style: TextStyle(color: AppColors.muted)),

@@ -17,7 +17,7 @@ class CategoryCircles extends ConsumerWidget {
         .toList();
     if (cats.isEmpty) return const SizedBox.shrink();
     return SizedBox(
-      height: 92,
+      height: 108,
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         scrollDirection: Axis.horizontal,
@@ -28,7 +28,7 @@ class CategoryCircles extends ConsumerWidget {
           return GestureDetector(
             onTap: () => context.push(Routes.shopPath(category: c.slug, title: c.name)),
             child: SizedBox(
-              width: 56,
+              width: 60,
               child: Column(
                 children: [
                   Container(
