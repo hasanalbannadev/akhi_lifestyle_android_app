@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:akhi_lifestyle/features/product/presentation/widgets/gallery_images.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -58,15 +59,14 @@ class _ProductDetailState extends ConsumerState<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final async = ref.watch(productProvider(widget.slug));
     return Scaffold(
-      body: AsyncView(
+      body: SafeArea(
+        bottom: false, // keep clock / battery / network icons visible above the gallery
+        child: AsyncView(
         value: async,
         onRetry: () => ref.invalidate(productProvider(widget.slug)),
         builder: (p) {
           final cid = _effectiveColor(p);
-          final colorImgs = p.colors.where((c) => c.id == cid && c.images.isNotEmpty);
-          final images = colorImgs.isNotEmpty
-              ? colorImgs.first.images
-              : p.images.map((e) => e.url).toList();
+          final images = galleryImages(p, cid);
           final reviews = ref.watch(productReviewsProvider(widget.slug)).valueOrNull;
           return Column(children: [
             Expanded(
@@ -131,6 +131,7 @@ class _ProductDetailState extends ConsumerState<ProductDetailScreen> {
             ),
           ]);
         },
+      ),
       ),
     );
   }

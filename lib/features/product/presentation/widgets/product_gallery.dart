@@ -29,7 +29,7 @@ class _ProductGalleryState extends State<ProductGallery> {
           PageView.builder(
             itemCount: imgs.length,
             onPageChanged: (i) => setState(() => _index = i),
-            itemBuilder: (_, i) => AppImage(imgs[i], width: double.infinity),
+            itemBuilder: (_, i) => AppImage(imgs[i], width: double.infinity, fit: BoxFit.contain),
           ),
           SafeArea(
             child: Padding(

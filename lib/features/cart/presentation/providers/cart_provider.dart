@@ -29,8 +29,16 @@ class CartNotifier extends AsyncNotifier<CartView> {
       state = AsyncData(
           await _repo.add(productId, quantity: quantity, colorId: colorId));
 
-  Future<void> setQty(int productId, int quantity, {int colorId = 0}) async =>
-      state = AsyncData(await _repo.setQty(productId, quantity, colorId: colorId));
+  Future<void> _queue = Future.value();
+
+  /// Updates run one after another so quick taps on different lines cannot
+  /// overwrite each other's server response.
+  Future<void> setQty(int productId, int quantity, {int colorId = 0}) {
+    final run = _queue.catchError((_) {}).then(
+        (_) async => state = AsyncData(await _repo.setQty(productId, quantity, colorId: colorId)));
+    _queue = run;
+    return run;
+  }
 
   Future<void> remove(int productId, {int colorId = 0}) async =>
       state = AsyncData(await _repo.remove(productId, colorId: colorId));

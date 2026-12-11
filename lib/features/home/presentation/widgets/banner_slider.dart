@@ -44,15 +44,16 @@ class _BannerSliderState extends ConsumerState<BannerSlider> {
   Widget build(BuildContext context) {
     final banners = ref.watch(bannersProvider('hero')).valueOrNull ?? const <HomeBanner>[];
     _count = banners.length;
+    const bannerHeight = 210.0; // picture is scaled to this height, width stays full
     if (banners.isEmpty) {
       return SizedBox(
-          height: 172,
+          height: bannerHeight,
           child: DefaultBanner(onTap: () => context.push(Routes.offers)));
     }
     return Column(
       children: [
         SizedBox(
-          height: 172,
+          height: bannerHeight,
           child: PageView.builder(
             controller: _controller,
             itemCount: banners.length,

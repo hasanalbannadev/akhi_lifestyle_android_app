@@ -28,7 +28,11 @@ class Routes {
   static const offers = '/offers';
   static const settings = '/settings';
   static const payWeb = '/pay-web';
-  static const webPage = '/page';
+  static const about = '/about';
+  static const privacy = '/privacy';
+  static const terms = '/terms';
+  static const returnPolicy = '/return-policy';
+  static const contact = '/contact';
 
   static String loginFrom(String from) =>
       '/login?from=${Uri.encodeComponent(from)}';
@@ -45,10 +49,6 @@ class Routes {
   static String orderSuccessPath(String orderNo) => '/order-success/$orderNo';
   static String returnRequestPath(String orderNo) => '/return-request/$orderNo';
   static String offerPath(String slug) => '/offer/$slug';
-
-  /// A page of the shop website shown inside the app (about, privacy, ...).
-  static String webPagePath(String path, String title) =>
-      '/page?path=${Uri.encodeComponent(path)}&title=${Uri.encodeComponent(title)}';
 
   /// Product listing (category / search / all products).
   static String shopPath({String? category, String? query, String? title}) {

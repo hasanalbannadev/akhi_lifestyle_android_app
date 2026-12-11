@@ -23,8 +23,8 @@ void main() {
     });
 
     test('static pages open inside the app', () {
-      expect(appRouteForLink('/privacy'), Routes.webPagePath('/privacy', 'Privacy Policy'));
-      expect(appRouteForLink('/about'), Routes.webPagePath('/about', 'About Us'));
+      expect(appRouteForLink('/privacy'), Routes.privacy);
+      expect(appRouteForLink('/about'), Routes.about);
     });
 
     test('root, cart and unknown paths', () {

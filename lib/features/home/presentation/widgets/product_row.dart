@@ -27,29 +27,32 @@ class ProductRow extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionHeader(title: title, onSeeAll: onSeeAll),
-        SizedBox(
-          height: 230,
-          child: async.when(
-            loading: () => const Center(
-                child: CircularProgressIndicator(color: AppColors.primary)),
-            error: (e, _) => Center(
+        async.when(
+          loading: () => const SizedBox(
+              height: 200,
+              child: Center(child: CircularProgressIndicator(color: AppColors.primary))),
+          error: (e, _) => SizedBox(
+            height: 120,
+            child: Center(
               child: TextButton(
                 onPressed: () => ref.invalidate(provider),
                 child: const Text('Could not load. Tap to retry'),
               ),
             ),
-            data: (items) => items.isEmpty
-                ? const Center(
-                    child: Text('Nothing here yet',
-                        style: TextStyle(color: AppColors.muted)))
-                : ListView.separated(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: items.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 12),
-                    itemBuilder: (_, i) =>
-                        SizedBox(width: 150, child: ProductCard(product: items[i])),
-                  ),
+          ),
+          // 2 per row, every product the API returns; the page scrolls down
+          data: (items) => GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: items.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: .66,
+            ),
+            itemBuilder: (_, i) => ProductCard(product: items[i]),
           ),
         ),
       ],

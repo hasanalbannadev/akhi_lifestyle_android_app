@@ -28,7 +28,7 @@ built on the same FastAPI backend as the website — same login, same cart, same
 11. [Roadmap](#roadmap)
 
 ## Highlights
-- **Feature parity with the website** — browse, search, wishlist, cart, coupons, checkout (COD, SSLCommerz, bKash/Nagad manual payment), order tracking, returns & refunds, reviews with photos, saved addresses, support chat (edit your own messages with a long-press), the live promo/coupon pop-up on Home, and the shop's minimum order amount. Home banners follow the website exactly: admin hero banners as pictures (whole image, blurred sides, no text overlay), Promo and Offer banners below the products, and admin links like `/category/bags` open the matching app screen. Also from the website: product share, return-policy section, shop-sent product cards and category cards in the chat, and About/Privacy/Terms/Return-policy pages inside the app.
+- **Feature parity with the website** — browse, search, wishlist, cart, coupons, checkout (COD, SSLCommerz, bKash/Nagad manual payment), order tracking, returns & refunds, reviews with photos, saved addresses, support chat (edit your own messages with a long-press), the live promo/coupon pop-up on Home, and the shop's minimum order amount. Home banners follow the website exactly: admin hero banners as pictures (box sized to the picture itself (never cropped), no text overlay), Promo and Offer banners below the products, and admin links like `/category/bags` open the matching app screen. Also from the website: product share, return-policy section, shop-sent product cards and category cards in the chat, and About / Contact / Privacy / Terms / Return-policy as native screens (text copied from the website, no WebView).
 - **Same login flow as the web** — mobile number → 6-digit OTP, no passwords. Guests can browse and keep a cart (`X-Cart-Token`); protected screens send you to login and bring you back.
 - **Order, return and chat updates as local notifications** — the app diffs the API against the last known state and notifies the customer ("Your order #AL123456 is shipped!").
 - **Pixel-matched UI** — built from the 18-screen design in [`docs/ui_reference.png`](docs/ui_reference.png): colours sampled from the UI-kit screen, Inter + Poppins typography.
@@ -76,11 +76,7 @@ All 18 screens of the design. Each image below is cut from the reference and sho
 ```bash
 git clone <this repo> && cd akhi_lifestyle
 
-# 1) one-time, one command: generates the Gradle files for YOUR Flutter version and
-#    patches minSdk 23 + desugaring. Icon, splash, name and manifest are already in android/.
-dart run tool/setup_android.dart
-
-# 2) run
+# android/ is included (minSdk 23, desugaring, icon, splash, name, manifest) - just run:
 flutter pub get
 flutter run --dart-define=API_URL=https://api.akhilifestyle.com/api/v1
 ```
@@ -116,7 +112,7 @@ Everything is passed with `--dart-define` (see `lib/core/config/app_config.dart`
 ```
 lib/
 ├── main.dart · app.dart          # bootstrap, MaterialApp.router, notification wiring
-(tool/setup_android.dart · android/ · branding/ · docs/ · test/)
+(android/ · branding/ · docs/ · test/)
 ├── core/
 │   ├── config/                   # AppConfig (dart-define)
 │   ├── network/                  # Dio client, auth + cart-token interceptor, ApiException
@@ -145,7 +141,7 @@ The customer gets a notification when an order, return or support reply changes.
 1. `NotificationChecker` reads `/orders`, `/returns` and `/me/support/unread` and compares them with a snapshot stored in `SharedPreferences`.
 2. The first successful read only seeds the snapshot (no flood of old updates).
 3. Any change fires a local notification, e.g. *"Your order #AL123456 is shipped!"*. Tapping it opens the matching screen.
-4. **Foreground:** checked every 60 s and on resume. **Background:** WorkManager every ~15 min (Android's minimum).
+4. **Foreground:** checked every 60 s and on resume. **App closed:** not covered — that needs push (FCM) support on the backend. `BackgroundTasks` is the hook where it can be added.
 5. Settings → *Notifications* toggles it on or off.
 
 Need instant push while the app is closed? Add Firebase Cloud Messaging and a device-token endpoint on the backend; the checker can stay as a fallback.
@@ -202,7 +198,7 @@ See [`test/README.md`](test/README.md). A static checker (≤150 lines per file,
 | "Select Size" (S/M/L/XL) | colour chips | the backend has colour variants only; sizes would not reach the order. Add a size field to the API and it can be added here |
 | Profile menu with 7 rows | same 7 rows; Notifications, My Reviews, Offers, Track Order live in the ☰ drawer | keeps website features without changing the design |
 | Support with 3 buttons | + "Live Chat" | the website has live chat |
-| Onboarding "Skip" | opens Home as a guest | guests can browse like on the website |
+| Onboarding "Skip" | opens Home as a guest (the intro shows on first launch only; Android backup is disabled so a reinstall shows it again) | guests can browse like on the website |
 | Shipped chip is green on *Orders*, blue in *UI kit* | follows the UI kit (blue) | the design contradicts itself |
 
 Photos and illustrations (onboarding, home banner fallback, support agent, return box) were cut from the reference image and are low resolution. Replace these files with originals — no code change needed:

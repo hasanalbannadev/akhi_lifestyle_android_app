@@ -1,7 +1,7 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 /// Thin wrapper over flutter_local_notifications (Android channel 'akhi_orders').
-/// Works in the UI isolate and in the background (workmanager) isolate.
+/// Works in the UI isolate (and in a background isolate if one is added later).
 class NotificationService {
   NotificationService._();
   static final NotificationService instance = NotificationService._();

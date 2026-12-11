@@ -19,9 +19,6 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   static const _key = 'notif_enabled';
 
-  void _open(String path, String title) =>
-      context.push(Routes.webPagePath(path, title));
-
   @override
   Widget build(BuildContext context) {
     final prefs = ref.watch(sharedPrefsProvider);
@@ -47,19 +44,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ProfileMenuTile(
               icon: Icons.assignment_return_rounded,
               label: 'Return & Refund Policy',
-              onTap: () => _open('/return-policy', 'Return Policy')),
+              onTap: () => context.push(Routes.returnPolicy)),
           ProfileMenuTile(
               icon: Icons.privacy_tip_rounded,
               label: 'Privacy Policy',
-              onTap: () => _open('/privacy', 'Privacy Policy')),
+              onTap: () => context.push(Routes.privacy)),
           ProfileMenuTile(
               icon: Icons.gavel_rounded,
               label: 'Terms & Conditions',
-              onTap: () => _open('/terms', 'Terms & Conditions')),
+              onTap: () => context.push(Routes.terms)),
           ProfileMenuTile(
               icon: Icons.info_outline_rounded,
               label: 'About Us',
-              onTap: () => _open('/about', 'About Us')),
+              onTap: () => context.push(Routes.about)),
+          ProfileMenuTile(
+              icon: Icons.call_rounded,
+              label: 'Contact Us',
+              onTap: () => context.push(Routes.contact)),
           const Divider(),
           ProfileMenuTile(
             icon: Icons.logout_rounded,

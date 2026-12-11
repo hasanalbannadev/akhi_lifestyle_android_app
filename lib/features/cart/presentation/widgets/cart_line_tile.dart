@@ -35,7 +35,7 @@ class CartLineTile extends StatelessWidget {
       child: Row(children: [
         InkWell(
           onTap: () => context.push(Routes.productPath(l.slug)),
-          child: SizedBox(width: 72, height: 72, child: AppImage(l.image, radius: 10)),
+          child: SizedBox(width: 72, height: 72, child: AppImage(l.image, radius: 10, fit: BoxFit.contain)),
         ),
         const SizedBox(width: 12),
         Expanded(

@@ -22,10 +22,7 @@ class OfferDetailScreen extends ConsumerWidget {
         builder: (d) => CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: AspectRatio(
-                aspectRatio: 2,
-                child: AppImage(d.offer.bannerUrl, width: double.infinity),
-              ),
+              child: AppImage(d.offer.bannerUrl, width: double.infinity, fit: BoxFit.fitWidth),
             ),
             if (d.products.isEmpty)
               const SliverFillRemaining(

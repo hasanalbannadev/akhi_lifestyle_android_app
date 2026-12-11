@@ -29,7 +29,7 @@ class PromoPopupDialog extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Stack(children: [
             if ((p.image ?? '').isNotEmpty)
-              AspectRatio(aspectRatio: 16 / 10, child: AppImage(p.image)),
+              AppImage(p.image, fit: BoxFit.fitWidth, width: double.infinity),
             Positioned(
               right: 4,
               top: 4,

@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:akhi_lifestyle/core/network/api_exception.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/utils/photo_picker.dart';
 import 'package:akhi_lifestyle/core/utils/snack.dart';
 import 'package:akhi_lifestyle/core/widgets/app_button.dart';
-import 'package:akhi_lifestyle/core/widgets/app_image.dart';
 import 'package:akhi_lifestyle/core/widgets/app_text_field.dart';
 import 'package:akhi_lifestyle/features/catalog/presentation/providers/catalog_providers.dart';
 import 'package:akhi_lifestyle/features/reviews/domain/entities/my_review.dart';
 import 'package:akhi_lifestyle/features/reviews/presentation/providers/reviews_provider.dart';
+import 'package:akhi_lifestyle/features/reviews/presentation/widgets/review_error_box.dart';
+import 'package:akhi_lifestyle/features/reviews/presentation/widgets/review_photo_picker.dart';
 
 /// Opens the write / edit review bottom sheet.
 Future<void> showReviewForm(
@@ -20,8 +22,9 @@ Future<void> showReviewForm(
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+      builder: (sheet) => Padding(
+        // the sheet's own context follows the keyboard; the outer one does not
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheet).bottom),
         child: _ReviewForm(slug: slug, productName: productName, existing: existing),
       ),
     );
@@ -42,6 +45,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
   late final _comment = TextEditingController(text: widget.existing?.comment ?? '');
   late final List<String> _photos = [...?widget.existing?.images];
   bool _busy = false;
+  String? _error; // shown inside the sheet (a snackbar would hide behind the keyboard)
 
   @override
   void dispose() {
@@ -63,7 +67,11 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
   }
 
   Future<void> _submit() async {
-    setState(() => _busy = true);
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     final repo = ref.read(reviewsRepositoryProvider);
     try {
       final text = _comment.text.trim();
@@ -78,8 +86,10 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
       showSnack(context, 'Thanks for your review!');
     } catch (e) {
       if (mounted) {
-        setState(() => _busy = false);
-        showError(context, e);
+        setState(() {
+          _busy = false;
+          _error = errorText(e); // server message (403 not delivered / 409 duplicate)
+        });
       }
     }
   }
@@ -108,39 +118,13 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
             ),
             AppTextField(controller: _comment, hint: 'Share your experience', maxLines: 4, maxLength: 1000),
             const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final u in _photos)
-                  Stack(children: [
-                    SizedBox(width: 64, height: 64, child: AppImage(u, radius: 8)),
-                    Positioned(
-                      right: 0,
-                      top: 0,
-                      child: GestureDetector(
-                        onTap: () => setState(() => _photos.remove(u)),
-                        child: const CircleAvatar(radius: 10, backgroundColor: Colors.black54,
-                            child: Icon(Icons.close, size: 12, color: Colors.white)),
-                      ),
-                    ),
-                  ]),
-                if (_photos.length < 4)
-                  InkWell(
-                    onTap: _busy ? null : _addPhoto,
-                    child: Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        color: AppColors.blush,
-                        border: Border.all(color: AppColors.line),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: const Icon(Icons.add_a_photo_outlined, color: AppColors.primary),
-                    ),
-                  ),
-              ],
+            ReviewPhotoPicker(
+              photos: _photos,
+              busy: _busy,
+              onAdd: _addPhoto,
+              onRemove: (u) => setState(() => _photos.remove(u)),
             ),
+            if (_error != null) ReviewErrorBox(_error!),
             const SizedBox(height: 16),
             AppButton(label: 'Submit', loading: _busy, onPressed: _submit),
           ],

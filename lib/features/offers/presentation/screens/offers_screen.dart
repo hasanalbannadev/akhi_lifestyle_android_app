@@ -45,7 +45,7 @@ class _OfferCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
           child: Stack(
             children: [
-              AspectRatio(aspectRatio: 2, child: AppImage(o.bannerUrl, width: double.infinity)),
+              AppImage(o.bannerUrl, width: double.infinity, fit: BoxFit.fitWidth),
               Positioned(
                 left: 12,
                 bottom: 12,

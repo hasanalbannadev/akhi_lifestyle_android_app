@@ -36,7 +36,7 @@ class ProductCard extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: AppImage(p.mainImage, radius: 10),
+                    child: AppImage(p.mainImage, radius: 10, fit: BoxFit.contain),
                   ),
                   Positioned(
                     top: 6,

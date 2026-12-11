@@ -1,11 +1,10 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:akhi_lifestyle/core/theme/app_colors.dart';
 import 'package:akhi_lifestyle/core/utils/web_link.dart';
 import 'package:akhi_lifestyle/core/widgets/app_image.dart';
 
-/// Banner like the website's FitBanner: the whole picture is shown (never cropped)
-/// and the empty sides are filled with a blurred copy of the same picture.
+/// Banner whose container is exactly as tall as the picture: no blurred bars.
+/// With [ratio] the box is fixed (hero 5:1); without it the box hugs the image.
 class FitBanner extends StatelessWidget {
   const FitBanner({
     super.key,
@@ -13,7 +12,9 @@ class FitBanner extends StatelessWidget {
     this.link,
     this.button,
     this.badge,
-    this.ratio = 5 / 1.4,
+    this.ratio,
+    this.height,
+    this.expand = false,
     this.margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
   });
 
@@ -21,7 +22,9 @@ class FitBanner extends StatelessWidget {
   final String? link;
   final String? button;
   final String? badge;
-  final double ratio;
+  final double? ratio;
+  final bool expand; // fill the parent box, whole picture visible
+  final double? height; // fixed height: picture is fitted to it (sides may crop)
   final EdgeInsets margin;
 
   @override
@@ -32,21 +35,37 @@ class FitBanner extends StatelessWidget {
           decoration: BoxDecoration(
               color: AppColors.pinkBg, borderRadius: BorderRadius.circular(14)),
           clipBehavior: Clip.antiAlias,
-          child: AspectRatio(
-            aspectRatio: ratio,
-            child: Stack(fit: StackFit.expand, children: [
-              ImageFiltered(
-                imageFilter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-                child: Transform.scale(scale: 1.15, child: Opacity(opacity: .9, child: AppImage(image))),
-              ),
-              AppImage(image, fit: BoxFit.contain),
-              if (badge != null) Positioned(left: 8, top: 8, child: _Pill(badge!)),
-              if ((button ?? '').isNotEmpty)
-                Positioned(right: 8, top: 0, bottom: 0, child: Center(child: _Pill(button!))),
-            ]),
-          ),
+          child: expand
+              ? Stack(fit: StackFit.expand, children: [
+                  AppImage(image, fit: BoxFit.contain),
+                  ..._overlays(),
+                ])
+              : height != null
+              ? SizedBox(
+                  height: height,
+                  child: Stack(fit: StackFit.expand, children: [
+                    AppImage(image, fit: BoxFit.cover),
+                    ..._overlays(),
+                  ]),
+                )
+              : ratio == null
+              ? Stack(children: [_image(natural: true), ..._overlays()])
+              : AspectRatio(
+                  aspectRatio: ratio!,
+                  child: Stack(fit: StackFit.expand, children: [_image(natural: false), ..._overlays()]),
+                ),
         ),
       );
+
+  Widget _image({required bool natural}) => natural
+      ? AppImage(image, fit: BoxFit.fitWidth, width: double.infinity)
+      : AppImage(image, fit: BoxFit.cover);
+
+  List<Widget> _overlays() => [
+        if (badge != null) Positioned(left: 8, top: 8, child: _Pill(badge!)),
+        if ((button ?? '').isNotEmpty)
+          Positioned(right: 8, top: 0, bottom: 0, child: Center(child: _Pill(button!))),
+      ];
 }
 
 class _Pill extends StatelessWidget {

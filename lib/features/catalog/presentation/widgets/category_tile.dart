@@ -34,7 +34,7 @@ class CategoryTile extends ConsumerWidget {
             Expanded(
               child: SizedBox(
                 width: double.infinity,
-                child: AppImage(category.imageUrl, radius: 8),
+                child: AppImage(category.imageUrl, radius: 8, fit: BoxFit.contain),
               ),
             ),
             const SizedBox(height: 6),

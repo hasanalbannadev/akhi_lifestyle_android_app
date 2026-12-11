@@ -36,15 +36,15 @@ String? appRouteForLink(String link) {
     case 'checkout':
       return Routes.checkout;
     case 'contact':
-      return Routes.support;
+      return Routes.contact;
     case 'about':
-      return Routes.webPagePath('/about', 'About Us');
+      return Routes.about;
     case 'privacy':
-      return Routes.webPagePath('/privacy', 'Privacy Policy');
+      return Routes.privacy;
     case 'terms':
-      return Routes.webPagePath('/terms', 'Terms & Conditions');
+      return Routes.terms;
     case 'return-policy':
-      return Routes.webPagePath('/return-policy', 'Return Policy');
+      return Routes.returnPolicy;
     case 'account':
       return switch (slug) {
         'orders' => Routes.orders,

@@ -1,13 +1,12 @@
 # Android setup
 
 ```bash
-dart run tool/setup_android.dart   # flutter create (your SDK) + Gradle patch
 flutter pub get
 flutter run --dart-define=API_URL=https://api.akhilifestyle.com/api/v1
 ```
 
 ## What is already included
-`android/app/src/main/` ships with the manifest (permissions for internet, notifications, boot, and URL queries), `MainActivity.kt`, the **Akhi Lifestyle** label, adaptive/round/legacy launcher icons and the native splash. `dart run tool/setup_android.dart` only adds what depends on your Flutter version.
+`android/app/src/main/` ships with the manifest (permissions for internet, notifications, boot, and URL queries), `MainActivity.kt`, the **Akhi Lifestyle** label, adaptive/round/legacy launcher icons and the native splash.
 
 ## 2. If you prefer to do the Gradle part by hand
 `android/app/build.gradle` (Groovy):
@@ -53,6 +52,14 @@ Keep the keystore and `key.properties` out of git (already in `.gitignore`).
 | --- | --- |
 | Build fails on `desugar` / `java.time` | step 2 is missing |
 | No notification appears (Android 13+) | allow notifications for the app; the app asks on first launch |
-| Notifications arrive late with the app closed | Android limits background work to ~15 min; battery saver can delay it further. For instant push, add FCM later |
+| No notification with the app fully closed | Alerts come while the app is open or in the background (checked every minute, and on resume). Alerts with the app killed need push (FCM) plus backend support |
 | Blank white page in Chrome | the app targets Android; run on an emulator or phone. Web also hits CORS |
 | Fonts look different offline | Inter and Poppins download on first run; bundle them under `assets/fonts` for fully offline use |
+
+## Troubleshooting: `compileDebugKotlin` fails with "this and base files have different roots"
+This happens on Windows when the project is on one drive (e.g. `D:`) and the Pub cache is on another (`C:`).
+To fix it, add this line to `android/gradle.properties`, then run `flutter clean` and `flutter run`:
+
+```
+kotlin.incremental=false
+```

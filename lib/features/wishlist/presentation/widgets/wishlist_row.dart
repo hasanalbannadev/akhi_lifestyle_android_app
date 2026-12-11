@@ -30,7 +30,7 @@ class WishlistRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: 72, height: 72, child: AppImage(p.mainImage, radius: 10)),
+            SizedBox(width: 72, height: 72, child: AppImage(p.mainImage, radius: 10, fit: BoxFit.contain)),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
