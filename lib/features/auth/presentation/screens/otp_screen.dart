@@ -23,7 +23,8 @@ class OtpScreen extends ConsumerStatefulWidget {
 class _OtpScreenState extends ConsumerState<OtpScreen> {
   final _code = TextEditingController();
   Timer? _timer;
-  int _left = 60;
+  static const _otpSeconds = 180;
+  int _left = _otpSeconds;
   bool _busy = false;
 
   @override
@@ -41,7 +42,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
 
   void _startTimer() {
     _timer?.cancel();
-    setState(() => _left = 60);
+    setState(() => _left = _otpSeconds);
     _timer = Timer.periodic(const Duration(seconds: 1), (t) {
       if (_left <= 1) {
         t.cancel();
@@ -105,7 +106,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
             const SizedBox(height: 12),
             Center(
               child: _left > 0
-                  ? Text('Resend code in ${_left}s',
+                  ? Text('Resend code in ${_left ~/ 60}:${(_left % 60).toString().padLeft(2, '0')}',
                       style: const TextStyle(color: AppColors.muted))
                   : TextButton(onPressed: _resend, child: const Text('Resend code')),
             ),
