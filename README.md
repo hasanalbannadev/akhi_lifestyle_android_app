@@ -8,7 +8,8 @@
 A native Android storefront (Flutter) for [akhilifestyle.com](https://akhilifestyle.com),
 built on the same FastAPI backend as the website — same login, same cart, same orders.
 
-`Flutter 3.24+` · `Dart 3` · `Riverpod` · `go_router` · `Dio` · `Material 3`
+<p><img src="https://img.shields.io/badge/Flutter-3.24+-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter 3.24+"/> <img src="https://img.shields.io/badge/Dart-3-0175C2?style=for-the-badge&logo=dart&logoColor=white" alt="Dart 3"/> <img src="https://img.shields.io/badge/State-Riverpod-00B0FF?style=for-the-badge" alt="State Riverpod"/> <img src="https://img.shields.io/badge/Routing-go_router-6750A4?style=for-the-badge" alt="Routing go_router"/> <img src="https://img.shields.io/badge/HTTP-Dio-E91E63?style=for-the-badge" alt="HTTP Dio"/> <img src="https://img.shields.io/badge/UI-Material_3-6750A4?style=for-the-badge&logo=materialdesign&logoColor=white" alt="UI Material_3"/></p>
+<p><img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="Backend FastAPI"/> <img src="https://img.shields.io/badge/Login-OTP-FF6F00?style=for-the-badge" alt="Login OTP"/> <img src="https://img.shields.io/badge/Payment-COD-2E7D32?style=for-the-badge" alt="Payment COD"/> <img src="https://img.shields.io/badge/Notifications-Local-F57C00?style=for-the-badge&logo=android&logoColor=white" alt="Notifications Local"/> <img src="https://img.shields.io/badge/Storage-Secure_Keystore-455A64?style=for-the-badge" alt="Storage Secure_Keystore"/> <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Platform Android"/></p>
 
 </div>
 
@@ -28,23 +29,24 @@ built on the same FastAPI backend as the website — same login, same cart, same
 11. [Roadmap](#roadmap)
 
 ## Highlights
-- **Feature parity with the website** — browse, search, wishlist, cart, coupons, checkout (COD, SSLCommerz, bKash/Nagad manual payment), order tracking, returns & refunds, reviews with photos, saved addresses, support chat (edit your own messages with a long-press), the live promo/coupon pop-up on Home, and the shop's minimum order amount. Home banners follow the website exactly: admin hero banners as pictures (box sized to the picture itself (never cropped), no text overlay), Promo and Offer banners below the products, and admin links like `/category/bags` open the matching app screen. Also from the website: product share, return-policy section, shop-sent product cards and category cards in the chat, and About / Contact / Privacy / Terms / Return-policy as native screens (text copied from the website, no WebView).
+- **Stays logged in** — one OTP login lasts as long as the server token (1 year on this deployment). The token lives in the Android keystore; only a real `401` from the server logs the user out. Going offline or a server error never does: the last known customer is remembered and the app opens logged in.
+- **Feature parity with the website** — browse, search, wishlist, cart, coupons, checkout (COD, SSLCommerz, bKash/Nagad manual payment), order tracking, returns & refunds, reviews with photos, saved addresses, support chat (edit your own messages with a long-press), the live promo/coupon pop-up on Home, and the shop's minimum order amount. Home banners follow the website exactly: admin hero banners as pictures (a fixed-height box the picture is scaled to, no text overlay), Promo and Offer banners below the products, and admin links like `/category/bags` open the matching app screen. Also from the website: product share, return-policy section, shop-sent product cards and category cards in the chat, and About / Contact / Privacy / Terms / Return-policy as native screens (text copied from the website, no WebView).
 - **Same login flow as the web** — mobile number → 6-digit OTP, no passwords. Guests can browse and keep a cart (`X-Cart-Token`); protected screens send you to login and bring you back.
 - **Order, return and chat updates as local notifications** — the app diffs the API against the last known state and notifies the customer ("Your order #AL123456 is shipped!").
 - **Pixel-matched UI** — built from the 18-screen design in [`docs/ui_reference.png`](docs/ui_reference.png): colours sampled from the UI-kit screen, Inter + Poppins typography.
 - **Clean architecture per feature** — `data / domain / presentation`, Riverpod for state, every file kept **under 150 lines**.
 
 ## Screens
-All 18 screens of the design. Each image below is cut from the reference and shows the target the app is built against.
+Screenshots taken on a real Android phone while the app was running against the live API. Personal details (phone number and street address) are blurred.
 
 | | | |
 |:--:|:--:|:--:|
-| <img src="docs/screens/01_splash.png" width="230"/><br/>**1 · Splash** | <img src="docs/screens/02_onboarding.png" width="230"/><br/>**2 · Onboarding** | <img src="docs/screens/03_login.png" width="230"/><br/>**3 · Login (OTP)** |
-| <img src="docs/screens/04_home.png" width="230"/><br/>**4 · Home** | <img src="docs/screens/05_search.png" width="230"/><br/>**5 · Search** | <img src="docs/screens/06_category_shop.png" width="230"/><br/>**6 · Category / Shop** |
-| <img src="docs/screens/07_product_details.png" width="230"/><br/>**7 · Product details** | <img src="docs/screens/08_cart.png" width="230"/><br/>**8 · Cart** | <img src="docs/screens/09_checkout.png" width="230"/><br/>**9 · Checkout & payment** |
-| <img src="docs/screens/10_order_success.png" width="230"/><br/>**10 · Order success** | <img src="docs/screens/11_orders_tracking.png" width="230"/><br/>**11 · Orders & tracking** | <img src="docs/screens/12_profile.png" width="230"/><br/>**12 · Profile** |
-| <img src="docs/screens/13_notifications.png" width="230"/><br/>**13 · Notifications** | <img src="docs/screens/14_address_book.png" width="230"/><br/>**14 · Address book** | <img src="docs/screens/15_support.png" width="230"/><br/>**15 · Support** |
-| <img src="docs/screens/16_wishlist.png" width="230"/><br/>**16 · Wishlist** | <img src="docs/screens/17_return_refund.png" width="230"/><br/>**17 · Return & refund** | <img src="docs/screens/18_ui_kit.png" width="230"/><br/>**18 · UI kit** |
+| <img src="docs/screens/01_splash.jpg" width="230"/><br/>**1 · Splash** | <img src="docs/screens/02_onboarding.jpg" width="230"/><br/>**2 · Onboarding** | <img src="docs/screens/03_home.jpg" width="230"/><br/>**3 · Home** |
+| <img src="docs/screens/04_home_loading.jpg" width="230"/><br/>**4 · Home (loading)** | <img src="docs/screens/05_home_new_arrivals.jpg" width="230"/><br/>**5 · Home · New Arrivals** | <img src="docs/screens/06_side_menu.jpg" width="230"/><br/>**6 · Side menu** |
+| <img src="docs/screens/07_categories.jpg" width="230"/><br/>**7 · Categories** | <img src="docs/screens/08_all_products.jpg" width="230"/><br/>**8 · All products** | <img src="docs/screens/09_product_details.jpg" width="230"/><br/>**9 · Product details** |
+| <img src="docs/screens/10_return_policy.jpg" width="230"/><br/>**10 · Return policy & related** | <img src="docs/screens/11_wishlist.jpg" width="230"/><br/>**11 · Wishlist** | <img src="docs/screens/12_checkout.jpg" width="230"/><br/>**12 · Checkout & payment** |
+| <img src="docs/screens/13_checkout_address.jpg" width="230"/><br/>**13 · Address picker** | <img src="docs/screens/14_live_chat.jpg" width="230"/><br/>**14 · Live chat** | <img src="docs/screens/15_notifications.jpg" width="230"/><br/>**15 · Notifications** |
+| <img src="docs/screens/16_profile_guest.jpg" width="230"/><br/>**16 · Profile (guest)** | <img src="docs/screens/17_profile.jpg" width="230"/><br/>**17 · Profile** | <img src="docs/screens/18_logout.jpg" width="230"/><br/>**18 · Logout dialog** |
 
 ### Where each screen lives
 
