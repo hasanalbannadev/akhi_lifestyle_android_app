@@ -33,7 +33,7 @@ built on the same FastAPI backend as the website — same login, same cart, same
 - **Same login flow as the web** — mobile number → 6-digit OTP, no passwords. Guests can browse and keep a cart (`X-Cart-Token`); protected screens send you to login and bring you back.
 - **Order, return and chat updates as local notifications** — the app diffs the API against the last known state and notifies the customer ("Your order #AL123456 is shipped!").
 - **Pixel-matched UI** — built from the 18-screen design in [`docs/ui_reference.png`](docs/ui_reference.png): colours sampled from the UI-kit screen, Inter + Poppins typography.
-- **Clean architecture per feature** — `data / domain / presentation`, Riverpod for state, every file kept **under 150 lines**.
+- **Feature-first layered architecture** — `data / domain / presentation`, Riverpod for state, every file kept **under 150 lines**.
 
 ## Screens
 Screenshots taken on a real Android phone while the app was running against the live API. Personal details (phone number and street address) are blurred.
